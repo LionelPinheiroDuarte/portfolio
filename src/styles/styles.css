@@ -1,24 +1,24 @@
 /* Stylesheet entry point. Partials (_*.css) are inlined and minified at build
    time by LightningCSS (see .eleventy.js), so the browser loads one file. */
 
-@import "_reset.css";
-@import "_tokens.css";
-@import "_fonts.css";
-@import "_base.css";
+@import "design/reset.css";
+@import "design/tokens.css";
+@import "design/fonts.css";
+@import "design/base.css";
 @import "_layout.css";
 @import "_transitions.css";
-@import "_prism.css";
-@import "_code.css";
+@import "design/code.css";
 @import "_section.css";
 @import "_hero.css";
-@import "_buttons.css";
-@import "_badge.css";
-@import "_chips.css";
+@import "design/buttons.css";
+@import "design/badge.css";
+@import "_stack.css";
+@import "design/chips.css";
 @import "_project-row.css";
 @import "_prose.css";
 @import "_timeline.css";
 @import "_tech-list.css";
-@import "_checklist.css";
+@import "design/checklist.css";
 @import "_pager.css";
 @import "_shots.css";
 @import "_facts.css";

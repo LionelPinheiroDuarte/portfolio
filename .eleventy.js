@@ -16,18 +16,22 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addCollection("projects_fr", function(collection) {
     return collection.getFilteredByGlob("src/fr/projects/*.md").sort(byOrder);
   });
-  eleventyConfig.addPassthroughCopy("./src/styles/fonts");
+  // The bundled styles.css keeps design/fonts.css's relative url(fonts/…): LightningCSS
+  // does not rebase it, so the fonts are served next to the bundle, at /styles/fonts/.
+  eleventyConfig.addPassthroughCopy({ "./src/styles/design/fonts": "styles/fonts" });
   eleventyConfig.addPassthroughCopy("./src/images");
   eleventyConfig.addPassthroughCopy("./src/scripts.js");
   eleventyConfig.addPassthroughCopy("./src/media.js");
 
   // CSS: each entry file (no leading underscore) is bundled with its @imports
-  // and minified; _partials are only inlined, never written on their own.
+  // and minified; _partials and the vendored design-system files (styles/design/)
+  // are only inlined, never written on their own.
   const cssTargets = browserslistToTargets(browserslist("defaults"));
   eleventyConfig.addExtension("css", {
     outputFileExtension: "css",
     compile: function (inputContent, inputPath) {
       if (path.basename(inputPath).startsWith("_")) return;
+      if (inputPath.split(path.sep).join("/").includes("/styles/design/")) return;
       return () => {
         const { code } = bundle({ filename: inputPath, minify: true, targets: cssTargets });
         return code.toString();
